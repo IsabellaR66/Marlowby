@@ -73,8 +73,9 @@
         </ul>
         <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
       </nav>
-      <!--<a class="btn-getstarted snipcart-checkout">Cart</a>-->
-      <button class="btn-getstarted snipcart-checkout" type="button" aria-label="View shopping cart">
+      <!-- -->
+      <a href = "#" class="btn-getstarted snipcart-checkout">Cart(<span class = "snipcart-items-count">0</span>)</a>
+
   <svg xmlns="http://w3.org" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
     <circle cx="9" cy="21" r="1"></circle>
     <circle cx="20" cy="21" r="1"></circle>
@@ -559,7 +560,7 @@
         <div class="row gy-4">
 
           <div class="col-lg-12">
-            <form action="forms/contact.php" method="post" class="php-email-form" data-aos="fade-up" data-aos-delay="200">
+            <form id="myForm" action="forms/contact.php" method="post" class="php-email-form" data-aos="fade-up" data-aos-delay="200">
               <div class="row gy-4">
 
                 <div class="col-md-12">
@@ -587,7 +588,7 @@
                   <div class="error-message"></div>
                   <div class="sent-message">Your message has been sent. Thank you!</div>
 
-                  <button  onclick="showAlert()" type = submit>Create Account</button>
+                  <button id="submitButton" onclick="showAlert()" type = submit>Create Account</button>
                   <!--<button class="btn btn-primary" type = "button" onclick="showAlert()" type = submit>Create Account</button>-->
                   
                 </div>
@@ -669,6 +670,23 @@
     function showAlert() {
       alert("Congratulations! You are now apart of our community. Thank you for signing up!");
     }
+    
+    const form = document.getElementById("myForm");
+    const submitBtn = document.getElementById('submitButton');
+
+    function updateButtonState() {
+        // checkValidity() returns true only when all 'required' fields are filled and valid
+      submitBtn.disabled = !form.checkValidity();
+    }
+
+      // Listen for typing, pasting, and dropdown/checkbox changes
+    form.addEventListener('input', updateButtonState);
+    form.addEventListener('change', updateButtonState);
+
+      // Run once on load in case the browser auto-filled the fields
+    updateButtonState();
+    
+
   </script>
 </body>
 
